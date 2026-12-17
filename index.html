@@ -79,7 +79,7 @@
   .photo-step { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); }
   .dots { display: grid; gap: 10px; margin: 10px 0 16px; }
   .dot-row { display: flex; gap: 12px; align-items: center; }
-  .dot { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+  .dot { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 20px; line-height: 1; color: var(--ink); }
   .d-blue { background: #cfe6f7; } .d-yellow { background: #f6e3bf; } .d-purple { background: #ddd0ea; }
   .tip { background: var(--purple-soft); border-radius: 12px; padding: 14px 16px; margin: 18px 0 0; }
   .tip strong { color: var(--purple); }
@@ -186,7 +186,7 @@
       <p class="muted" style="margin-top:12px">Want to see the whole example zine? <a href="example-zine.pdf" target="_blank" rel="noopener">Open the full PDF</a>.</p>
 
       <h3>What goes on each page</h3>
-      <p>Take a few days to think about the question "What makes you, you?" Then fill in your blank zine. Use anything you like: drawings, pictures, stories, taped objects, and the stickers in your packet. Write, draw, paint, or glue and tape things in.</p>
+      <p>Take a few days to think about the question "What makes you, you?" Then fill in the zine you folded in Step 2. Use anything you like: drawings, pictures, stories and taped objects. Write, draw, paint, or glue and tape things in.</p>
       <ul class="pages">
         <li><span class="pg">Cover</span><span>"What makes <em>[your name]</em>, <em>[your name]</em>?" Add a portrait of you. Draw it, collage it, or use symbols.</span></li>
         <li><span class="pg">Pages 1–5</span><span>One side of you on each page. Ideas: something you love, something you're good at or practicing, something you make, a person or place that shapes you, something you believe in.</span></li>
@@ -195,12 +195,12 @@
       </ul>
       <div class="photo-step">📷 <strong>Take a photo of your zine</strong> before you add the stickers.</div>
 
-      <h3>Add your stickers</h3>
-      <p>Go back through pages 1–5 and mark each side of you with one of the three stickers from your packet:</p>
+      <h3>Make and add your stickers</h3>
+      <p>Make three kinds of stickers by drawing a circle with a symbol inside: a plus, a minus or a heart. Cut them out and tape them on, or just draw them right on your pages. Colors are optional, since the symbols tell them apart. Go back through pages 1–5 and mark each side of you with one:</p>
       <div class="dots">
-        <div class="dot-row"><span class="dot d-blue"></span><span><strong>AI presence:</strong> where you often see AI</span></div>
-        <div class="dot-row"><span class="dot d-yellow"></span><span><strong>Minimum:</strong> where you rarely see AI</span></div>
-        <div class="dot-row"><span class="dot d-purple"></span><span><strong>Human only:</strong> where you never want to see AI</span></div>
+        <div class="dot-row"><span class="dot d-blue" aria-hidden="true">+</span><span><strong>AI presence (plus):</strong> where you often see AI</span></div>
+        <div class="dot-row"><span class="dot d-yellow" aria-hidden="true">−</span><span><strong>Minimum (minus):</strong> where you rarely see AI</span></div>
+        <div class="dot-row"><span class="dot d-purple" aria-hidden="true">♥</span><span><strong>Human only (heart):</strong> where you never want to see AI</span></div>
       </div>
       <p>Write down your thoughts or add notes wherever you like, just like Colie did on hers:</p>
       <figure>
