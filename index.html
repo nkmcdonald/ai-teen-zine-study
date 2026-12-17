@@ -326,28 +326,21 @@
 
 <script>
   /* ================= CONFIG =================
-     Paste your real links between the quotes.
-     Leave a value as "" to show "Link coming soon".
-
-     Use each Google Form's full link (docs.google.com/forms/d/e/.../viewform),
-     not a forms.gle short link, so the first name can be filled in for them.
+     Paste your Qualtrics survey links between the quotes
+     (Distributions → Anonymous link). Leave a value as ""
+     to show "Link coming soon".
   ============================================ */
   const CONFIG = {
-    assentForm:   "",  // Google Form link for the teen assent form
-    uploadZine1:  "",  // Google Form link for the Zine 1 upload
-    uploadZine2:  "",  // Google Form link for the Zine 2 upload
+    assentForm:   "https://gmu.az1.qualtrics.com/jfe/form/SV_bsgI3ES9fO1dZS6",  // Qualtrics link for the teen assent survey
+    uploadZine1:  "https://gmu.az1.qualtrics.com/jfe/form/SV_eM5yI2ccCPtWZvw",  // Qualtrics link for the Zine 1 upload survey
+    uploadZine2:  "https://gmu.az1.qualtrics.com/jfe/form/SV_4NPipoiZBwWe2Im",  // Qualtrics link for the Zine 2 upload survey
     contactEmail: "AIteen@proton.me",
     studyFooter:  "GMU DAI Lab · IRB #STUDY00001172",
 
-    /* The ID of the "First name" question in each form, e.g. "entry.123456789".
-       Find it in the form editor: ⋮ menu → Get pre-filled link → type a test
-       name → Get link → copy the "entry.XXXXXXX" part of that link.
-       Leave "" and teens will just type their name into the form themselves. */
-    nameField: {
-      assentForm:  "",
-      uploadZine1: "",
-      uploadZine2: ""
-    }
+    /* The site adds the teen's first name to each link as ?fname=Sam.
+       In each Qualtrics survey, add an Embedded Data field called fname
+       at the top of the Survey Flow to capture it. */
+    nameParam: "fname"
   };
   /* ========================================== */
 
@@ -374,11 +367,10 @@
   showName();
 
   function withName(key, url) {
-    const id = CONFIG.nameField[key], n = firstName();
-    if (!id || !n) return url;
+    const n = firstName();
+    if (!CONFIG.nameParam || !n) return url;
     const u = new URL(url);
-    u.searchParams.set("usp", "pp_url");
-    u.searchParams.set(id, n);
+    u.searchParams.set(CONFIG.nameParam, n);
     return u.toString();
   }
 
