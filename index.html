@@ -142,14 +142,22 @@
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
   .upload { margin-top: 26px; padding-top: 22px; border-top: 2px dashed var(--line); }
 
+  .name-box { background: var(--sun-soft); border: 2px dashed var(--sun); border-radius: 14px; padding: 16px 18px; margin: 4px 0 18px; }
+  .name-box label { display: block; font-family: var(--head); font-weight: 600; font-size: 20px; margin-bottom: 8px; }
+  .name-box input {
+    width: 100%; max-width: 320px; font: 600 19px/1.3 "Nunito", system-ui, sans-serif; color: var(--ink);
+    padding: 11px 14px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .name-box input:focus { outline: 3px solid var(--purple); outline-offset: 2px; }
+  .name-box input.needs { border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent); }
+  .name-box .hint { font-size: 15px; color: var(--muted); margin: 10px 0 0; }
+  .name-box .hello { font-family: var(--hand); font-size: 26px; color: var(--purple); margin: 6px 0 0; }
+  .as-name { font-size: 15px; color: var(--muted); margin: 10px 0 0; }
   footer { padding: 48px 0 64px; text-align: center; color: var(--muted); font-size: 15px; }
 </style>
 </head>
 <body>
-  <!-- Skip to content (matches CSS .skip-link and main#main) -->
-  <a class="skip-link" href="#wrap">Skip to main content</a>
-  <!-- Progress bar (fixed by CSS) -->
-  <div id="progress-bar" aria-hidden="true"></div>
+
 <!--
   ============================================================
   RESEARCHERS: paste your real links in the CONFIG section near
@@ -174,13 +182,19 @@
   </ol>
 </nav>
 
-  <main class="wrap" id="wrap">
+<main class="wrap">
 
   <section id="start">
     <div class="card">
       <p class="step-label">Step 1</p>
       <h2>Before you start</h2>
-      <p>Please read the assent form first. It explains what this study is about, what you'll be asked to do, and how we'll take care of what you share. Taking part is your choice, and you can stop at any time.</p>
+      <div class="name-box">
+        <label for="firstName">What's your first name?</label>
+        <input id="firstName" type="text" autocomplete="given-name" maxlength="40" placeholder="First name only" spellcheck="false">
+        <p class="hint">We use this to match your zines to your sign-up. Please use the same first name every time.</p>
+        <p class="hello" id="hello" hidden></p>
+      </div>
+      <p>Next, please read the assent form. It explains what this study is about, what you'll be asked to do, and how we'll take care of what you share. Taking part is your choice, and you can stop at any time.</p>
       <div class="btn-row">
         <a class="btn" data-link="assentForm" target="_blank" rel="noopener">Read and sign the assent form</a>
       </div>
@@ -256,6 +270,7 @@
         <h3 style="margin-top:0">Upload Zine 1</h3>
         <p class="muted">Upload both photos: one from before the stickers and one from after. If you have digital pictures or files you'd like to show us, you can upload those too.</p>
         <a class="btn" data-link="uploadZine1" target="_blank" rel="noopener">Upload Zine 1</a>
+        <p class="as-name" data-as-name hidden></p>
       </div>
     </div>
   </section>
@@ -287,6 +302,7 @@
         <h3 style="margin-top:0">Upload Zine 2</h3>
         <p class="muted">Take a clear photo of each page (or the whole sheet unfolded) and upload it here.</p>
         <a class="btn" data-link="uploadZine2" target="_blank" rel="noopener">Upload Zine 2</a>
+        <p class="as-name" data-as-name hidden></p>
       </div>
     </div>
   </section>
@@ -311,23 +327,77 @@
   /* ================= CONFIG =================
      Paste your real links between the quotes.
      Leave a value as "" to show "Link coming soon".
+
+     Use each Google Form's full link (docs.google.com/forms/d/e/.../viewform),
+     not a forms.gle short link, so the first name can be filled in for them.
   ============================================ */
   const CONFIG = {
-    assentForm:   "",  // e.g. https://forms.gle/...
-    uploadZine1:  "",  // Google Form / Qualtrics link for Zine 1 upload
-    uploadZine2:  "",  // Google Form / Qualtrics link for Zine 2 upload
+    assentForm:   "",  // Google Form link for the teen assent form
+    uploadZine1:  "",  // Google Form link for the Zine 1 upload
+    uploadZine2:  "",  // Google Form link for the Zine 2 upload
     contactEmail: "AIteen@proton.me",
-    studyFooter:  "GMU DAI Lab · IRB #STUDY00001172"
+    studyFooter:  "GMU DAI Lab · IRB #STUDY00001172",
+
+    /* The ID of the "First name" question in each form, e.g. "entry.123456789".
+       Find it in the form editor: ⋮ menu → Get pre-filled link → type a test
+       name → Get link → copy the "entry.XXXXXXX" part of that link.
+       Leave "" and teens will just type their name into the form themselves. */
+    nameField: {
+      assentForm:  "",
+      uploadZine1: "",
+      uploadZine2: ""
+    }
   };
   /* ========================================== */
 
+  const nameInput = document.getElementById("firstName");
+  const hello = document.getElementById("hello");
+  const store = {
+    get() { try { return localStorage.getItem("zineFirstName") || ""; } catch (e) { return ""; } },
+    set(v) { try { localStorage.setItem("zineFirstName", v); } catch (e) {} }
+  };
+  const firstName = () => nameInput.value.trim();
+
+  function showName() {
+    const n = firstName();
+    hello.hidden = !n;
+    hello.textContent = n ? `Hi, ${n}! Let's make some zines.` : "";
+    document.querySelectorAll("[data-as-name]").forEach(el => {
+      el.hidden = !n;
+      el.textContent = n ? `Uploading as: ${n}` : "";
+    });
+    if (n) nameInput.classList.remove("needs");
+  }
+  nameInput.value = store.get();
+  nameInput.addEventListener("input", () => { store.set(firstName()); showName(); });
+  showName();
+
+  function withName(key, url) {
+    const id = CONFIG.nameField[key], n = firstName();
+    if (!id || !n) return url;
+    const u = new URL(url);
+    u.searchParams.set("usp", "pp_url");
+    u.searchParams.set(id, n);
+    return u.toString();
+  }
+
   document.querySelectorAll("[data-link]").forEach(el => {
-    const val = CONFIG[el.dataset.link];
+    const key = el.dataset.link, val = CONFIG[key];
     if (el.hasAttribute("data-mailto")) {
       el.textContent = val;
       el.href = "mailto:" + val;
     } else if (val) {
       el.href = val;
+      el.addEventListener("click", ev => {
+        if (!firstName()) {            // ask for a first name before opening a form
+          ev.preventDefault();
+          nameInput.classList.add("needs");
+          nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          nameInput.focus({ preventScroll: true });
+          return;
+        }
+        el.href = withName(key, val);
+      });
     } else {
       el.classList.add("disabled");
       el.textContent = el.textContent + " (link coming soon)";
