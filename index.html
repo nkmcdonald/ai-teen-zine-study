@@ -73,6 +73,14 @@
   .sticker { font-size: 15px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 2px dashed currentColor; }
   .s1 { color: #2f7d4a; } .s2 { color: #b45309; } .s3 { color: var(--purple); }
 
+  .ex-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; align-items: start; }
+  .ex-grid figure { margin: 0; }
+  @media (max-width: 600px) { .ex-grid { grid-template-columns: 1fr; } }
+  .photo-step { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); }
+  .dots { display: grid; gap: 10px; margin: 10px 0 16px; }
+  .dot-row { display: flex; gap: 12px; align-items: center; }
+  .dot { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+  .d-blue { background: #cfe6f7; } .d-yellow { background: #f6e3bf; } .d-purple { background: #ddd0ea; }
   .tip { background: var(--purple-soft); border-radius: 12px; padding: 14px 16px; margin: 18px 0 0; }
   .tip strong { color: var(--purple); }
 
@@ -162,37 +170,48 @@
     <div class="card">
       <p class="step-label">Step 3</p>
       <h2>Zine 1: What makes me, me?</h2>
-      <p>Got it? Let's make your first zine. Over the next few days, collect pictures, drawings and small objects you can tape in that show what makes you, you.</p>
+      <p>Got it? Let's make your first zine about what makes you, you, and where AI fits in.</p>
 
-      <figure>
-        <img src="images/example-zine.jpg" alt="An example zine called 'What makes Colie, Colie?', with collage pages about music, hobbies and where AI fits in.">
-        <figcaption>Here's one we made for inspiration. <a href="example-zine.pdf" target="_blank" rel="noopener">Open the full-size PDF</a>.</figcaption>
-      </figure>
+      <h3>Meet Colie</h3>
+      <p>We asked Colie, "What makes you, you?" She loves horror movies, theater and music, writes songs on her piano, and just learned to paint her nails. But she said what makes her, her is a lot more than that, so she made a collage to show us.</p>
+      <div class="ex-grid">
+        <figure>
+          <img src="images/example-colie.jpg" alt="Example page: 'This is Colie', with a drawing of Colie and notes about her favorite movies, music and hobbies.">
+        </figure>
+        <figure>
+          <img src="images/example-board.jpg" alt="Colie's collage: a Michael Jackson poster, a music note, sushi, a toy piano, a pressed flower and her crochet projects.">
+          <figcaption>Colie's "What makes Colie, Colie?" page. She also sent pictures, a piece of yarn and a flower petal she liked.</figcaption>
+        </figure>
+      </div>
+      <p class="muted" style="margin-top:12px">Want to see the whole example zine? <a href="example-zine.pdf" target="_blank" rel="noopener">Open the full PDF</a>.</p>
 
       <h3>What goes on each page</h3>
+      <p>Take a few days to think about the question "What makes you, you?" Then fill in your blank zine. Use anything you like: drawings, pictures, stories, taped objects, and the stickers in your packet. Write, draw, paint, or glue and tape things in.</p>
       <ul class="pages">
-        <li><span class="pg">Cover</span><span>A title and a portrait of you. Draw it, collage it, or use symbols.</span></li>
+        <li><span class="pg">Cover</span><span>"What makes <em>[your name]</em>, <em>[your name]</em>?" Add a portrait of you. Draw it, collage it, or use symbols.</span></li>
         <li><span class="pg">Pages 1–5</span><span>One side of you on each page. Ideas: something you love, something you're good at or practicing, something you make, a person or place that shapes you, something you believe in.</span></li>
-        <li><span class="pg">Page 6</span><span>Sort the sides of you into three groups: AI could help, AI would get in the way, and AI can't do this.</span></li>
-        <li><span class="pg">Back cover</span><span>The part of me AI could never replace. Fill this in last.</span></li>
+        <li><span class="pg">Page 6</span><span>Where is AI for you? Some people say AI is everywhere. For Colie, it's Alexa helping her find music and movies, and it's on her phone when she has questions. Where is AI already in your life, where isn't it, and where would you never want it to be?</span></li>
+        <li><span class="pg">Back cover</span><span>Human only: the part of you you'd never want AI for. Fill this in last.</span></li>
       </ul>
+      <div class="photo-step">📷 <strong>Take a photo of your zine</strong> before you add the stickers.</div>
 
-      <h3>Stickers</h3>
-      <p>As you go, use these stickers on your pages (or draw your own):</p>
-      <div class="stickers">
-        <span class="sticker s1">AI could help</span>
-        <span class="sticker s2">AI would get in the way</span>
-        <span class="sticker s3">AI can't do this</span>
+      <h3>Add your stickers</h3>
+      <p>Go back through pages 1–5 and mark each side of you with one of the three stickers from your packet:</p>
+      <div class="dots">
+        <div class="dot-row"><span class="dot d-blue"></span><span><strong>AI presence:</strong> where you often see AI</span></div>
+        <div class="dot-row"><span class="dot d-yellow"></span><span><strong>Minimum:</strong> where you rarely see AI</span></div>
+        <div class="dot-row"><span class="dot d-purple"></span><span><strong>Human only:</strong> where you never want to see AI</span></div>
       </div>
-
-      <h3>How to make it</h3>
-      <p>On each page, show that side of you and why it matters to you. Draw, collage, write, or mix them.</p>
-      <p>When you get to page 6, look back at your pages and think about AI. Which parts of you could AI help with? Where would you not want AI involved? What do you think AI couldn't do at all?</p>
-      <div class="tip"><strong>You don't need to fill every page.</strong> A few pages done well is great.</div>
+      <p>Write down your thoughts or add notes wherever you like, just like Colie did on hers:</p>
+      <figure>
+        <img src="images/example-board-marked.jpg" alt="Colie's collage marked with stickers and notes like 'AI recommends me songs!', 'AI helps me identify flowers', 'There is only ONE MJ' and 'Who wants to eat AI sushi??'">
+        <figcaption>Colie's marked-up page: "AI recommends me songs!" (often), "I sometimes let AI find me easy songs to learn on the piano" (rarely), "There is only ONE MJ" (human only).</figcaption>
+      </figure>
+      <div class="photo-step">📷 <strong>Take another photo</strong> once your stickers and notes are on.</div>
 
       <div class="upload">
         <h3 style="margin-top:0">Upload Zine 1</h3>
-        <p class="muted">Take a clear photo of each page (or the whole sheet unfolded) and upload it here.</p>
+        <p class="muted">Upload both photos: one from before the stickers and one from after. If you have digital pictures or files you'd like to show us, you can upload those too.</p>
         <a class="btn" data-link="uploadZine1" target="_blank" rel="noopener">Upload Zine 1</a>
       </div>
     </div>
@@ -220,7 +239,6 @@
       </ul>
       <p>Invent your own symbols for "AI in" and "AI out," and mark each page with one. Draw, collage, write, or mix them.</p>
       <p>On page 6, write the rules you'd want for AI in your day. Who gets to decide them?</p>
-      <div class="tip"><strong>You don't need to fill every page.</strong> Two or three moments done well is great.</div>
 
       <div class="upload">
         <h3 style="margin-top:0">Upload Zine 2</h3>
