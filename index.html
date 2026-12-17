@@ -9,10 +9,138 @@
 <script src="assets/scripts.js" defer></script>
 </head>
 <body>
-  <!-- Skip to content (matches CSS .skip-link and main#main) -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <!-- Progress bar (fixed by CSS) -->
-  <div id="progress-bar" aria-hidden="true"></div>
+  <div class="page-tools">
+    <a class="skip-link" href="#wrap">Skip to main content</a>
+
+    <details class="accessibility-panel">
+      <summary>
+        <span aria-hidden="true">⚙</span>
+        <span>Accessibility tools</span>
+      </summary>
+
+      <div class="accessibility-panel-content">
+        <!-- Display settings -->
+        <fieldset class="accessibility-group">
+          <legend>Display</legend>
+
+          <button
+            id="dark-mode-toggle"
+            class="switch-button"
+            type="button"
+            role="switch"
+            aria-checked="false"
+          >
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+            <span>Dark mode</span>
+          </button>
+        </fieldset>
+
+        <!-- Text-size settings -->
+        <fieldset class="accessibility-group">
+          <legend>Text size</legend>
+
+          <div class="accessibility-actions text-size-actions">
+            <button
+              id="increase-text"
+              type="button"
+              aria-label="Increase text size"
+            >
+              <span aria-hidden="true">A+</span>
+              <span>Enlarge</span>
+            </button>
+
+            <button id="reset-text" type="button">
+              Reset
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Text-to-speech settings -->
+        <fieldset class="accessibility-group read-aloud-group">
+          <legend>Text to speech</legend>
+
+          <div class="speech-speed-control">
+            <div class="speech-speed-heading">
+              <label for="speech-rate">Reading speed</label>
+              <output id="speech-rate-value" for="speech-rate">1×</output>
+            </div>
+
+            <input
+              id="speech-rate"
+              type="range"
+              min="0.5"
+              max="2"
+              step="0.25"
+              value="1"
+              aria-describedby="speech-speed-description"
+            >
+
+            <div class="speech-rate-labels" aria-hidden="true">
+              <span>Slower</span>
+              <span>Faster</span>
+            </div>
+
+            <span
+              id="speech-speed-description"
+              class="visually-hidden"
+            >
+              Adjust the reading speed from one-half to two times
+              normal speed.
+            </span>
+          </div>
+
+          <div class="speech-control-rows">
+            <div class="accessibility-actions speech-main-actions">
+              <button
+                id="read-page"
+                type="button"
+                aria-pressed="false"
+                aria-controls="main"
+              >
+                <span aria-hidden="true">🔊</span>
+                <span>Read page</span>
+              </button>
+
+              <button id="stop-reading" type="button" disabled>
+                <span aria-hidden="true">■</span>
+                <span>Stop</span>
+              </button>
+            </div>
+
+            <div
+              class="accessibility-actions sentence-actions"
+              aria-label="Sentence navigation"
+            >
+              <button id="previous-sentence" type="button" disabled>
+                <span aria-hidden="true">◀</span>
+                <span>Previous</span>
+              </button>
+
+              <button id="next-sentence" type="button" disabled>
+                <span>Next</span>
+                <span aria-hidden="true">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="accessibility-help">
+            Highlights approximately 10 words at a time. Use Previous
+            and Next to move between sentences.
+          </p>
+        </fieldset>
+
+        <span
+          id="accessibility-status"
+          class="visually-hidden"
+          aria-live="polite"
+          aria-atomic="true"
+        ></span>
+      </div>
+    </details>
+  </div>
+  
 <!--
   ============================================================
   RESEARCHERS: paste your real links in the CONFIG section near
@@ -37,7 +165,7 @@
     </ol>
   </nav>
 
-  <main class="wrap">
+  <main id="wrap" tabindex="-1">
 
     <section id="start">
       <div class="card">
