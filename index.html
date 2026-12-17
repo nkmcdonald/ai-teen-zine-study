@@ -5,108 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>What makes me, me? A zine workshop</title>
-<style>
-  :root {
-    --paper: #fbf8f2;
-    --ink: #2b2a33;
-    --muted: #5f5d68;
-    --accent: #c2410c;
-    --accent-soft: #fde9dc;
-    --purple: #6d4fa3;
-    --purple-soft: #efe9f8;
-    --line: #e6e0d4;
-    --card: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  a { color: var(--purple); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-
-  header { padding: 56px 0 28px; text-align: center; }
-  header .kicker {
-    display: inline-block; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
-  }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif; font-weight: 600;
-    font-size: clamp(34px, 7vw, 52px); line-height: 1.1; margin: 16px 0 12px;
-  }
-  header p { color: var(--muted); font-size: 19px; max-width: 560px; margin: 0 auto; }
-
-  nav.steps {
-    position: sticky; top: 0; z-index: 5; background: rgba(251,248,242,.94);
-    backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
-  }
-  nav.steps ol {
-    list-style: none; margin: 0 auto; padding: 10px 20px; max-width: 760px;
-    display: flex; gap: 8px; overflow-x: auto;
-  }
-  nav.steps a {
-    display: block; white-space: nowrap; text-decoration: none; color: var(--muted);
-    font-size: 15px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
-  }
-  nav.steps a:hover { color: var(--ink); border-color: var(--muted); }
-
-  section { padding: 40px 0 8px; scroll-margin-top: 60px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.03);
-  }
-  .step-label { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
-  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.2; margin: 0 0 14px; }
-  h3 { font-size: 18px; margin: 26px 0 8px; }
-  p { margin: 0 0 14px; }
-  .muted { color: var(--muted); }
-
-  .pages { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
-  .pages li { display: grid; grid-template-columns: 116px 1fr; gap: 14px; padding: 12px 14px; border-radius: 10px; background: var(--paper); }
-  .pages .pg { font-weight: 700; color: var(--purple); }
-  @media (max-width: 520px) { .pages li { grid-template-columns: 1fr; gap: 2px; } }
-
-  .stickers { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
-  .sticker { font-size: 15px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 2px dashed currentColor; }
-  .s1 { color: #2f7d4a; } .s2 { color: #b45309; } .s3 { color: var(--purple); }
-
-  .ex-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; align-items: start; }
-  .ex-grid figure { margin: 0; }
-  @media (max-width: 600px) { .ex-grid { grid-template-columns: 1fr; } }
-  .photo-step { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); }
-  .dots { display: grid; gap: 10px; margin: 10px 0 16px; }
-  .dot-row { display: flex; gap: 12px; align-items: center; }
-  .dot { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 700; font-size: 20px; line-height: 1; color: var(--ink); }
-  .d-blue { background: #cfe6f7; } .d-yellow { background: #f6e3bf; } .d-purple { background: #ddd0ea; }
-  .tip { background: var(--purple-soft); border-radius: 12px; padding: 14px 16px; margin: 18px 0 0; }
-  .tip strong { color: var(--purple); }
-
-  figure { margin: 18px 0 0; }
-  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; background: #fff; }
-  figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; }
-
-  .fold-list { columns: 2; column-gap: 28px; padding-left: 22px; margin: 18px 0 0; }
-  .fold-list li { break-inside: avoid; margin-bottom: 6px; }
-  @media (max-width: 520px) { .fold-list { columns: 1; } }
-
-  .btn {
-    display: inline-block; text-decoration: none; font-weight: 600; font-size: 17px;
-    padding: 13px 22px; border-radius: 12px; background: var(--accent); color: #fff; margin-top: 8px;
-  }
-  .btn:hover { filter: brightness(1.08); }
-  .btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
-  .btn.disabled { background: #e7e3db; color: #8a8693; pointer-events: none; }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
-  .upload { margin-top: 24px; padding-top: 22px; border-top: 1px dashed var(--line); }
-
-  footer { padding: 48px 0 64px; text-align: center; color: var(--muted); font-size: 15px; }
-</style>
+<link rel=""stylesheet" href="assets/styles.css">
+<script src="assets/scripts.js" defer></script>
 </head>
 <body>
-
+  <!-- Skip to content (matches CSS .skip-link and main#main) -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Progress bar (fixed by CSS) -->
+  <div id="progress-bar" aria-hidden="true"></div>
 <!--
   ============================================================
   RESEARCHERS: paste your real links in the CONFIG section near
@@ -115,185 +21,153 @@
   ============================================================
 -->
 
-<header class="wrap">
-  <span class="kicker">Take-home workshop</span>
-  <h1>What makes me, me?</h1>
-  <p>Let's make a zine! In this study we want to find out what makes you, you, and decide where AI can help, where it can't, and what rules you'd want for it.</p>
-</header>
+  <header class="wrap">
+    <span class="kicker">Take-home workshop</span>
+    <h1>What makes me, me?</h1>
+    <p>Let's make a zine! In this study we want to find out what makes you, you, and decide where AI can help, where it can't, and what rules you'd want for it.</p>
+  </header>
 
-<nav class="steps" aria-label="Steps">
-  <ol>
-    <li><a href="#start">1. Before you start</a></li>
-    <li><a href="#fold">2. Fold your zine</a></li>
-    <li><a href="#zine1">3. Zine 1</a></li>
-    <li><a href="#zine2">4. Zine 2</a></li>
-    <li><a href="#done">5. All done</a></li>
-  </ol>
-</nav>
+  <nav class="steps" aria-label="Steps">
+    <ol>
+      <li><a href="#start">1. Before you start</a></li>
+      <li><a href="#fold">2. Fold your zine</a></li>
+      <li><a href="#zine1">3. Zine 1</a></li>
+      <li><a href="#zine2">4. Zine 2</a></li>
+      <li><a href="#done">5. All done</a></li>
+    </ol>
+  </nav>
 
-<main class="wrap">
+  <main class="wrap">
 
-  <section id="start">
-    <div class="card">
-      <p class="step-label">Step 1</p>
-      <h2>Before you start</h2>
-      <p>Please read the assent form first. It explains what this study is about, what you'll be asked to do, and how we'll take care of what you share. Taking part is your choice, and you can stop at any time.</p>
-      <div class="btn-row">
-        <a class="btn" data-link="assentForm" target="_blank" rel="noopener">Read and sign the assent form</a>
+    <section id="start">
+      <div class="card">
+        <p class="step-label">Step 1</p>
+        <h2>Before you start</h2>
+        <p>Please read the assent form first. It explains what this study is about, what you'll be asked to do, and how we'll take care of what you share. Taking part is your choice, and you can stop at any time.</p>
+        <div class="btn-row">
+          <a class="btn" data-link="assentForm" target="_blank" rel="noopener">Read and sign the assent form</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="fold">
-    <div class="card">
-      <p class="step-label">Step 2</p>
-      <h2>Fold your zine</h2>
-      <p>A zine is a small handmade booklet. You can make one from a single sheet of 8.5" × 11" paper. You'll need two zines, so fold two sheets.</p>
-      <figure>
-        <img src="images/fold-steps.png" alt="Nine hand-drawn steps showing how to fold and cut one sheet of paper into an eight-page zine.">
-      </figure>
-      <ol class="fold-list">
-        <li>Fold the paper in half from top to bottom, then unfold.</li>
-        <li>Fold it in half from side to side.</li>
-        <li>Fold it in half again the same way.</li>
-        <li>Unfold it all. The creases make 8 boxes.</li>
-        <li>Fold it in half from top to bottom. Cut along the middle crease from the folded edge, stopping halfway.</li>
-        <li>Unfold. There's now a slit in the middle.</li>
-        <li>Fold it the long way and push the ends together so the slit opens up.</li>
-        <li>Fold the pages around into a little book.</li>
-        <li>Ta-da! You have a zine.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="zine1">
-    <div class="card">
-      <p class="step-label">Step 3</p>
-      <h2>Zine 1: What makes me, me?</h2>
-      <p>Got it? Let's make your first zine about what makes you, you, and where AI fits in.</p>
-
-      <h3>Meet Colie</h3>
-      <p>We asked Colie, "What makes you, you?" She loves horror movies, theater and music, writes songs on her piano, and just learned to paint her nails. But she said what makes her, her is a lot more than that, so she made a collage to show us.</p>
-      <div class="ex-grid">
+    <section id="fold">
+      <div class="card">
+        <p class="step-label">Step 2</p>
+        <h2>Fold your zine</h2>
+        <p>A zine is a small handmade booklet. You can make one from a single sheet of 8.5" × 11" paper. You'll need two zines, so fold two sheets.</p>
         <figure>
-          <img src="images/example-colie.jpg" alt="Example page: 'This is Colie', with a drawing of Colie and notes about her favorite movies, music and hobbies.">
+          <img src="images/fold-steps.png" alt="Nine hand-drawn steps showing how to fold and cut one sheet of paper into an eight-page zine.">
         </figure>
+        <ol class="fold-list">
+          <li>Fold the paper in half from top to bottom, then unfold.</li>
+          <li>Fold it in half from side to side.</li>
+          <li>Fold it in half again the same way.</li>
+          <li>Unfold it all. The creases make 8 boxes.</li>
+          <li>Fold it in half from top to bottom. Cut along the middle crease from the folded edge, stopping halfway.</li>
+          <li>Unfold. There's now a slit in the middle.</li>
+          <li>Fold it the long way and push the ends together so the slit opens up.</li>
+          <li>Fold the pages around into a little book.</li>
+          <li>Ta-da! You have a zine.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="zine1">
+      <div class="card">
+        <p class="step-label">Step 3</p>
+        <h2>Zine 1: What makes me, me?</h2>
+        <p>Got it? Let's make your first zine about what makes you, you, and where AI fits in.</p>
+
+        <h3>Meet Colie</h3>
+        <p>We asked Colie, "What makes you, you?" She loves horror movies, theater and music, writes songs on her piano, and just learned to paint her nails. But she said what makes her, her is a lot more than that, so she made a collage to show us.</p>
+        <div class="ex-grid">
+          <figure>
+            <img src="images/example-colie.jpg" alt="Example page: 'This is Colie', with a drawing of Colie and notes about her favorite movies, music and hobbies.">
+          </figure>
+          <figure>
+            <img src="images/example-board.jpg" alt="Colie's collage: a Michael Jackson poster, a music note, sushi, a toy piano, a pressed flower and her crochet projects.">
+            <figcaption>Colie's "What makes Colie, Colie?" page. She also sent pictures, a piece of yarn and a flower petal she liked.</figcaption>
+          </figure>
+        </div>
+        <p class="muted" style="margin-top:12px">Want to see the whole example zine? <a href="example-zine.pdf" target="_blank" rel="noopener">Open the full PDF</a>.</p>
+
+        <h3>What goes on each page</h3>
+        <p>Take a few days to think about the question "What makes you, you?" Then fill in the zine you folded in Step 2. Use anything you like: drawings, pictures, stories and taped objects. Write, draw, paint, or glue and tape things in.</p>
+        <ul class="pages">
+          <li><span class="pg">Cover</span><span>"What makes <em>[your name]</em>, <em>[your name]</em>?" Add a portrait of you. Draw it, collage it, or use symbols.</span></li>
+          <li><span class="pg">Pages 1–5</span><span>One side of you on each page. Ideas: something you love, something you're good at or practicing, something you make, a person or place that shapes you, something you believe in.</span></li>
+          <li><span class="pg">Page 6</span><span>Where is AI for you? Some people say AI is everywhere. For Colie, it's Alexa helping her find music and movies, and it's on her phone when she has questions. Where is AI already in your life, where isn't it, and where would you never want it to be?</span></li>
+          <li><span class="pg">Back cover</span><span>Human only: the part of you you'd never want AI for. Fill this in last.</span></li>
+        </ul>
+        <div class="photo-step">📷 <strong>Take a photo of your zine</strong> before you add the stickers.</div>
+
+        <h3>Make and add your stickers</h3>
+        <p>Make three kinds of stickers by drawing a circle with a symbol inside: a plus, a minus or a heart. Cut them out and tape them on, or just draw them right on your pages. Colors are optional, since the symbols tell them apart. Go back through pages 1–5 and mark each side of you with one:</p>
+        <div class="dots">
+          <div class="dot-row"><span class="dot d-blue" aria-hidden="true">+</span><span><strong>AI presence (plus):</strong> where you often see AI</span></div>
+          <div class="dot-row"><span class="dot d-yellow" aria-hidden="true">−</span><span><strong>Minimum (minus):</strong> where you rarely see AI</span></div>
+          <div class="dot-row"><span class="dot d-purple" aria-hidden="true">♥</span><span><strong>Human only (heart):</strong> where you never want to see AI</span></div>
+        </div>
+        <p>Write down your thoughts or add notes wherever you like, just like Colie did on hers:</p>
         <figure>
-          <img src="images/example-board.jpg" alt="Colie's collage: a Michael Jackson poster, a music note, sushi, a toy piano, a pressed flower and her crochet projects.">
-          <figcaption>Colie's "What makes Colie, Colie?" page. She also sent pictures, a piece of yarn and a flower petal she liked.</figcaption>
+          <img src="images/example-board-marked.jpg" alt="Colie's collage marked with stickers and notes like 'AI recommends me songs!', 'AI helps me identify flowers', 'There is only ONE MJ' and 'Who wants to eat AI sushi??'">
+          <figcaption>Colie's marked-up page: "AI recommends me songs!" (often), "I sometimes let AI find me easy songs to learn on the piano" (rarely), "There is only ONE MJ" (human only).</figcaption>
         </figure>
+        <div class="photo-step">📷 <strong>Take another photo</strong> once your stickers and notes are on.</div>
+
+        <div class="upload">
+          <h3 style="margin-top:0">Upload Zine 1</h3>
+          <p class="muted">Upload both photos: one from before the stickers and one from after. If you have digital pictures or files you'd like to show us, you can upload those too.</p>
+          <a class="btn" data-link="uploadZine1" target="_blank" rel="noopener">Upload Zine 1</a>
+        </div>
       </div>
-      <p class="muted" style="margin-top:12px">Want to see the whole example zine? <a href="example-zine.pdf" target="_blank" rel="noopener">Open the full PDF</a>.</p>
+    </section>
 
-      <h3>What goes on each page</h3>
-      <p>Take a few days to think about the question "What makes you, you?" Then fill in the zine you folded in Step 2. Use anything you like: drawings, pictures, stories and taped objects. Write, draw, paint, or glue and tape things in.</p>
-      <ul class="pages">
-        <li><span class="pg">Cover</span><span>"What makes <em>[your name]</em>, <em>[your name]</em>?" Add a portrait of you. Draw it, collage it, or use symbols.</span></li>
-        <li><span class="pg">Pages 1–5</span><span>One side of you on each page. Ideas: something you love, something you're good at or practicing, something you make, a person or place that shapes you, something you believe in.</span></li>
-        <li><span class="pg">Page 6</span><span>Where is AI for you? Some people say AI is everywhere. For Colie, it's Alexa helping her find music and movies, and it's on her phone when she has questions. Where is AI already in your life, where isn't it, and where would you never want it to be?</span></li>
-        <li><span class="pg">Back cover</span><span>Human only: the part of you you'd never want AI for. Fill this in last.</span></li>
-      </ul>
-      <div class="photo-step">📷 <strong>Take a photo of your zine</strong> before you add the stickers.</div>
+    <section id="zine2">
+      <div class="card">
+        <p class="step-label">Step 4</p>
+        <h2>Zine 2: A day with AI</h2>
+        <p>Let's make another one. This time, walk through your day and show where AI is allowed to be, and where it isn't.</p>
 
-      <h3>Make and add your stickers</h3>
-      <p>Make three kinds of stickers by drawing a circle with a symbol inside: a plus, a minus or a heart. Cut them out and tape them on, or just draw them right on your pages. Colors are optional, since the symbols tell them apart. Go back through pages 1–5 and mark each side of you with one:</p>
-      <div class="dots">
-        <div class="dot-row"><span class="dot d-blue" aria-hidden="true">+</span><span><strong>AI presence (plus):</strong> where you often see AI</span></div>
-        <div class="dot-row"><span class="dot d-yellow" aria-hidden="true">−</span><span><strong>Minimum (minus):</strong> where you rarely see AI</span></div>
-        <div class="dot-row"><span class="dot d-purple" aria-hidden="true">♥</span><span><strong>Human only (heart):</strong> where you never want to see AI</span></div>
+        <h3>What goes on each page</h3>
+        <ul class="pages">
+          <li><span class="pg">Cover</span><span>Give your day a title. Who's the main character?</span></li>
+          <li><span class="pg">Pages 1–5</span><span>Moments from your day, like doing homework, looking something up, working on a project, making something creative, making plans with friends, or asking for advice. Try to include at least one moment where a part of you from your first zine shows up.</span></li>
+          <li><span class="pg">Page 6</span><span>My rules for AI.</span></li>
+          <li><span class="pg">Back cover</span><span>My most important rule for AI. Fill this in last.</span></li>
+        </ul>
+
+        <h3>How to make it</h3>
+        <p>For each moment, show who's there, what you're trying to do, and what matters most to you. Then decide whether AI should be part of it, such as an AI search tool, a chatbot, or an AI that makes pictures or writing.</p>
+        <ul>
+          <li><strong>If yes:</strong> show which tool, what it does, and what part you still do yourself.</li>
+          <li><strong>If no:</strong> show what you do instead, and what you keep by leaving AI out.</li>
+        </ul>
+        <p>Invent your own symbols for "AI in" and "AI out," and mark each page with one. Draw, collage, write, or mix them.</p>
+        <p>On page 6, write the rules you'd want for AI in your day. Who gets to decide them?</p>
+
+        <div class="upload">
+          <h3 style="margin-top:0">Upload Zine 2</h3>
+          <p class="muted">Take a clear photo of each page (or the whole sheet unfolded) and upload it here.</p>
+          <a class="btn" data-link="uploadZine2" target="_blank" rel="noopener">Upload Zine 2</a>
+        </div>
       </div>
-      <p>Write down your thoughts or add notes wherever you like, just like Colie did on hers:</p>
-      <figure>
-        <img src="images/example-board-marked.jpg" alt="Colie's collage marked with stickers and notes like 'AI recommends me songs!', 'AI helps me identify flowers', 'There is only ONE MJ' and 'Who wants to eat AI sushi??'">
-        <figcaption>Colie's marked-up page: "AI recommends me songs!" (often), "I sometimes let AI find me easy songs to learn on the piano" (rarely), "There is only ONE MJ" (human only).</figcaption>
-      </figure>
-      <div class="photo-step">📷 <strong>Take another photo</strong> once your stickers and notes are on.</div>
+    </section>
 
-      <div class="upload">
-        <h3 style="margin-top:0">Upload Zine 1</h3>
-        <p class="muted">Upload both photos: one from before the stickers and one from after. If you have digital pictures or files you'd like to show us, you can upload those too.</p>
-        <a class="btn" data-link="uploadZine1" target="_blank" rel="noopener">Upload Zine 1</a>
+    <section id="done">
+      <div class="card">
+        <p class="step-label">Step 5</p>
+        <h2>All done. Thank you!</h2>
+        <p>Once you've uploaded both zines, we'll talk with you about them in a short follow-up interview. Your parent or guardian will get an email to schedule it.</p>
+        <p>Please keep your zines. We may look at them together during the interview.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="zine2">
-    <div class="card">
-      <p class="step-label">Step 4</p>
-      <h2>Zine 2: A day with AI</h2>
-      <p>Let's make another one. This time, walk through your day and show where AI is allowed to be, and where it isn't.</p>
+  </main>
 
-      <h3>What goes on each page</h3>
-      <ul class="pages">
-        <li><span class="pg">Cover</span><span>Give your day a title. Who's the main character?</span></li>
-        <li><span class="pg">Pages 1–5</span><span>Moments from your day, like doing homework, looking something up, working on a project, making something creative, making plans with friends, or asking for advice. Try to include at least one moment where a part of you from your first zine shows up.</span></li>
-        <li><span class="pg">Page 6</span><span>My rules for AI.</span></li>
-        <li><span class="pg">Back cover</span><span>My most important rule for AI. Fill this in last.</span></li>
-      </ul>
-
-      <h3>How to make it</h3>
-      <p>For each moment, show who's there, what you're trying to do, and what matters most to you. Then decide whether AI should be part of it, such as an AI search tool, a chatbot, or an AI that makes pictures or writing.</p>
-      <ul>
-        <li><strong>If yes:</strong> show which tool, what it does, and what part you still do yourself.</li>
-        <li><strong>If no:</strong> show what you do instead, and what you keep by leaving AI out.</li>
-      </ul>
-      <p>Invent your own symbols for "AI in" and "AI out," and mark each page with one. Draw, collage, write, or mix them.</p>
-      <p>On page 6, write the rules you'd want for AI in your day. Who gets to decide them?</p>
-
-      <div class="upload">
-        <h3 style="margin-top:0">Upload Zine 2</h3>
-        <p class="muted">Take a clear photo of each page (or the whole sheet unfolded) and upload it here.</p>
-        <a class="btn" data-link="uploadZine2" target="_blank" rel="noopener">Upload Zine 2</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="done">
-    <div class="card">
-      <p class="step-label">Step 5</p>
-      <h2>All done. Thank you!</h2>
-      <p>Once you've uploaded both zines, we'll talk with you about them in a short follow-up interview. Your parent or guardian will get an email to schedule it.</p>
-      <p>Please keep your zines. We may look at them together during the interview.</p>
-    </div>
-  </section>
-
-</main>
-
-<footer class="wrap">
-  <p>Questions? Email us at <a data-link="contactEmail" data-mailto></a></p>
-  <p data-link-text="studyFooter"></p>
-</footer>
-
-<script>
-  /* ================= CONFIG =================
-     Paste your real links between the quotes.
-     Leave a value as "" to show "Link coming soon".
-  ============================================ */
-  const CONFIG = {
-    assentForm:   "",  // e.g. https://forms.gle/...
-    uploadZine1:  "",  // Google Form / Qualtrics link for Zine 1 upload
-    uploadZine2:  "",  // Google Form / Qualtrics link for Zine 2 upload
-    contactEmail: "AIteen@proton.me",
-    studyFooter:  "GMU DAI Lab · IRB #STUDY00001172"
-  };
-  /* ========================================== */
-
-  document.querySelectorAll("[data-link]").forEach(el => {
-    const val = CONFIG[el.dataset.link];
-    if (el.hasAttribute("data-mailto")) {
-      el.textContent = val;
-      el.href = "mailto:" + val;
-    } else if (val) {
-      el.href = val;
-    } else {
-      el.classList.add("disabled");
-      el.textContent = el.textContent + " (link coming soon)";
-      el.removeAttribute("href");
-    }
-  });
-  document.querySelectorAll("[data-link-text]").forEach(el => {
-    el.textContent = CONFIG[el.dataset.linkText] || "";
-  });
-</script>
+  <footer class="wrap">
+    <p>Questions? Email us at <a data-link="contactEmail" data-mailto></a></p>
+    <p data-link-text="studyFooter"></p>
+  </footer>
 </body>
 </html>
