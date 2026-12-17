@@ -189,9 +189,9 @@
       <p class="step-label">Step 1</p>
       <h2>Before you start</h2>
       <div class="name-box">
-        <label for="firstName">What's your first name?</label>
-        <input id="firstName" type="text" autocomplete="given-name" maxlength="40" placeholder="First name only" spellcheck="false">
-        <p class="hint">We use this to match your zines to your sign-up. Please use the same first name every time.</p>
+        <label for="firstName">What's your first name and last initial?</label>
+        <input id="firstName" type="text" autocomplete="off" maxlength="40" placeholder="For example: Sam L." spellcheck="false">
+        <p class="hint">We use this to match your zines to your sign-up. Please type it the same way every time. Just your last initial, not your whole last name.</p>
         <p class="hello" id="hello" hidden></p>
       </div>
       <p>Next, please read the assent form. It explains what this study is about, what you'll be asked to do, and how we'll take care of what you share. Taking part is your choice, and you can stop at any time.</p>
@@ -337,7 +337,7 @@
     contactEmail: "AIteen@proton.me",
     studyFooter:  "GMU DAI Lab · IRB #STUDY00001172",
 
-    /* The site adds the teen's first name to each link as ?fname=Sam.
+    /* The site adds the teen's first name and last initial to each link, e.g. ?fname=Sam+L.
        In each Qualtrics survey, add an Embedded Data field called fname
        at the top of the Survey Flow to capture it. */
     nameParam: "fname"
@@ -382,7 +382,7 @@
     } else if (val) {
       el.href = val;
       el.addEventListener("click", ev => {
-        if (!firstName()) {            // ask for a first name before opening a form
+        if (!firstName()) {            // ask for a name before opening a form
           ev.preventDefault();
           nameInput.classList.add("needs");
           nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
